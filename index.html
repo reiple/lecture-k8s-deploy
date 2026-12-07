@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Docker 이미지 빌드부터 Kubernetes 자동 배포와 PR 병합까지, 11장의 실습 강의">
+  <meta name="theme-color" content="#101c29">
+  <title>Deploy Lab · Kubernetes 배포 실습</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="slides.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#lesson-content">강의로 바로 가기</a>
+  <aside class="sidebar" id="course-sidebar">
+    <a class="brand" href="#dockerfile" aria-label="Deploy Lab 첫 페이지">
+      <span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span><strong>Deploy Lab</strong><small>Kubernetes 배포 실습</small></span>
+    </a>
+    <nav class="curriculum" aria-label="강의 목차" id="curriculum">
+      <p class="sidebar-label">강의 목차</p>
+      <ol id="chapter-list"></ol>
+    </nav>
+    <div class="sidebar-progress">
+      <div class="sidebar-progress-label"><span>진행 위치</span><span id="sidebar-count"></span></div>
+      <progress id="progress" max="11" value="1" aria-label="강의 진행 위치"></progress>
+    </div>
+  </aside>
+
+  <div class="workspace">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="breadcrumb">
+          <button type="button" class="button menu-toggle" id="menu-toggle" aria-controls="curriculum" aria-expanded="false">
+            <span class="menu-icon" aria-hidden="true"></span>목차
+          </button>
+          <span class="breadcrumb-home">쿠버네티스 배포 실습</span>
+          <span class="breadcrumb-divider" aria-hidden="true">/</span>
+          <span id="chapter-label"></span>
+        </div>
+        <button type="button" class="button presentation" id="present" aria-pressed="false">
+          <span class="screen-icon" aria-hidden="true"></span><span id="present-label">발표 모드</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="lesson" id="lesson-content">
+      <noscript><p>강의 내용을 보려면 브라우저에서 JavaScript를 켜 주세요.</p></noscript>
+      <section class="hero" id="hero" aria-labelledby="slide-title">
+        <div class="hero-content">
+          <div class="hero-kicker">
+            <span class="hero-dot" aria-hidden="true"></span>
+            <span id="chapter-number"></span>
+            <span class="hero-kicker-rule" aria-hidden="true"></span>
+            <span id="chapter-step"></span>
+          </div>
+          <h1 id="slide-title" tabindex="-1"></h1>
+          <p id="slide-intro"></p>
+          <button type="button" class="walkthrough-jump" id="walkthrough-jump" aria-controls="walkthrough" hidden>
+            <span class="frame-icon" aria-hidden="true"></span>GitHub 화면 보기
+          </button>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-grid"></div>
+          <div class="art-orbit orbit-one"></div>
+          <div class="art-orbit orbit-two"></div>
+          <div class="stack">
+            <div class="stack-layer layer-bottom"><i></i><i></i><i></i></div>
+            <div class="stack-layer layer-middle"><i></i><i></i><i></i></div>
+            <div class="stack-layer layer-top"><i></i><i></i><i></i><span class="layer-mark">▦</span></div>
+          </div>
+          <span class="art-spark spark-one"></span><span class="art-spark spark-two"></span><span class="art-spark spark-three"></span>
+        </div>
+      </section>
+
+      <div class="lesson-grid">
+        <section class="concepts" aria-labelledby="concepts-title">
+          <h2 class="section-title" id="concepts-title"><span class="lesson-icon" aria-hidden="true"></span>핵심 개념</h2>
+          <ol class="points" id="points"></ol>
+        </section>
+        <section class="practice" aria-labelledby="practice-title">
+          <h2 class="section-title" id="practice-title"><span class="terminal-icon" aria-hidden="true">›_</span>실습 코드</h2>
+          <div class="editor">
+            <div class="editor-toolbar">
+              <div class="editor-tabs" id="editor-tabs" role="tablist" aria-label="실습 코드 파일"></div>
+              <button type="button" class="copy-button" id="copy-code">
+                <span class="copy-icon" aria-hidden="true"></span><span id="copy-label">복사</span>
+              </button>
+            </div>
+            <div id="editor-panel" class="editor-panel" role="tabpanel">
+              <pre tabindex="0" aria-label="실습 코드"><code id="code"></code></pre>
+            </div>
+            <div class="editor-status">
+              <span id="code-type"></span>
+              <span id="code-lines"></span>
+            </div>
+          </div>
+          <div class="note">
+            <span class="note-icon" aria-hidden="true">i</span>
+            <div><h3 id="note-title"></h3><p id="note-body"></p></div>
+          </div>
+        </section>
+      </div>
+
+      <section class="walkthrough" id="walkthrough" aria-labelledby="walkthrough-title" tabindex="-1" hidden>
+        <h2 class="section-title" id="walkthrough-title"></h2>
+        <p class="walkthrough-summary" id="walkthrough-summary"></p>
+        <div class="walkthrough-screens" id="walkthrough-screens"></div>
+        <div class="note" id="walkthrough-result" hidden>
+          <span class="note-icon" aria-hidden="true">i</span>
+          <div>
+            <h3 id="walkthrough-result-title"></h3>
+            <p id="walkthrough-result-body"></p>
+            <a id="walkthrough-result-link" class="walkthrough-source" hidden></a>
+          </div>
+        </div>
+      </section>
+
+      <footer class="lesson-footer">
+        <a id="source" class="source-link" target="_blank" rel="noopener noreferrer">
+          <span class="book-icon" aria-hidden="true"></span><span id="source-label"></span>
+        </a>
+        <nav class="pagination" aria-label="페이지 이동">
+          <button class="button previous" type="button" id="previous">
+            <span class="chevron chevron-left" aria-hidden="true"></span>이전
+          </button>
+          <span class="page-count" id="page-count"></span>
+          <button class="button next" type="button" id="next">
+            <span id="next-label">다음 페이지</span><span class="chevron" aria-hidden="true"></span>
+          </button>
+        </nav>
+        <div class="keyboard-hint"><kbd>←</kbd><kbd>→</kbd><span>방향키로 이동</span></div>
+      </footer>
+      <div id="announcement" class="visually-hidden" role="status"></div>
+    </main>
+  </div>
+
+  <dialog class="screenshot-dialog" id="screenshot-dialog" aria-labelledby="screenshot-title">
+    <div class="screenshot-header">
+      <h2 id="screenshot-title"></h2>
+      <form method="dialog">
+        <button class="screenshot-close" type="submit" aria-label="스크린샷 닫기" autofocus>×</button>
+      </form>
+    </div>
+    <img class="screenshot-image" id="screenshot-image" alt="">
+  </dialog>
+</body>
+</html>
